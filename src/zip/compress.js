@@ -8,14 +8,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const filePath = path.join(__dirname, "files", "fileToCompress.txt");
-const dirPath = path.join(__dirname, "files", "archive.gz");
+const destPath = path.join(__dirname, "files", "archive.gz");
 
 const compress = async () => {
   try {
     await pipeline(
       createReadStream(filePath),
       createGzip(),
-      createWriteStream(dirPath),
+      createWriteStream(destPath),
     );
   } catch {
     throw new Error("FS operation failed");
