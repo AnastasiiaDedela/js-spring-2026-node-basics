@@ -5,8 +5,6 @@ const nthFibonacci = (n) =>
 const sendResult = () => {
   const result = nthFibonacci(workerData);
   parentPort.postMessage(result);
-  console.log(result);
-  console.log(workerData);
 };
 
 sendResult();
